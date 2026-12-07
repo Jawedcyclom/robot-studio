@@ -1,0 +1,372 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06070a"><meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Robot Studio">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png">
+<title>Robot Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06070a;--card:rgba(255,255,255,.035);--card2:rgba(255,255,255,.06);--line:rgba(255,255,255,.08);--txt:#f3f3f5;--mut:rgba(243,243,245,.56);--dim:rgba(243,243,245,.32);
+--cy:#25f4ee;--hit:#ffb547;--neuf:#b89cff;--ok:#3ddc97;--bad:#ff5d6c;--display:'Archivo',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;--r:20px;--ease:cubic-bezier(.32,.72,0,1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--body);font-size:15px;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:radial-gradient(1000px 520px at 90% -12%,rgba(184,156,255,.10),transparent 60%),radial-gradient(800px 460px at -15% 8%,rgba(37,244,238,.06),transparent 60%),var(--bg);background-attachment:fixed}
+button{font:inherit;color:inherit}
+.app{max-width:1120px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 96px)}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.logo{width:34px;height:34px;flex:none}
+.brand{font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:-.02em;white-space:nowrap}
+@media(max-width:430px){.brand small{display:none}.fresh{padding:7px 10px}}
+.brand small{display:block;font-family:var(--body);font-weight:500;font-size:11.5px;color:var(--mut);letter-spacing:0;margin-top:1px}
+.fresh{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:12px;color:var(--mut);border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 12px;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.fresh{min-width:0;flex:0 1 auto}.fresh #freshTxt{overflow:hidden;text-overflow:ellipsis}
+.brand{flex:none}
+.fresh.old .dot{background:var(--hit);box-shadow:0 0 10px var(--hit)}
+.lien{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--mut);text-decoration:none;flex:none}
+.lien:hover{color:var(--txt)}
+.view{display:none}
+.view.on{display:block}
+.view.anim{animation:in .45s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view{animation:none}.dot{animation:none!important}}
+.hero{border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border-radius:26px;padding:22px 20px;margin-bottom:14px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(rgba(37,244,238,.18),transparent 65%);pointer-events:none}
+.etat{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--ok);margin-bottom:10px}
+.etat.pause{color:var(--hit)}.etat.stop{color:var(--bad)}
+.etat .dot{animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.etat.pause .dot{background:var(--hit);box-shadow:0 0 10px var(--hit)}.etat.stop .dot{background:var(--bad);box-shadow:0 0 10px var(--bad)}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(26px,6vw,40px);line-height:1.05;letter-spacing:-.025em;margin:0 0 10px}
+.hero p{margin:0;color:var(--mut);line-height:1.5;max-width:60ch}
+.next{margin-top:16px;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.25);border:1px solid var(--line)}
+.next b{font-family:var(--display);font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--txt)}
+.next span{font-size:13px;color:var(--mut);line-height:1.4}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:26px}
+.kpis .k:last-child{grid-column:span 2}
+@media(min-width:720px){.kpis{grid-template-columns:repeat(5,1fr)}.kpis .k:last-child{grid-column:auto}}
+.k{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:15px 15px 13px}
+.k .l{font-size:11.5px;color:var(--mut)}
+.k .v{font-family:var(--display);font-weight:700;font-size:30px;letter-spacing:-.02em;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.k .s{font-size:12px;color:var(--dim)}
+.h2{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:6px 2px 12px}
+.h2 h2{font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-.01em;margin:0}
+.h2 span{font-size:12px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:26px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(2,1fr)}}
+.acc{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:16px;cursor:pointer;transition:background .2s,border-color .2s}
+.acc:hover{background:var(--card2)}
+.acc .hd{display:flex;align-items:center;gap:10px}
+.acc .av{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:14px;color:#0a0a0c;flex:none}
+.acc h3{margin:0;font-size:15.5px;font-weight:600}
+.acc .role{font-size:12px;color:var(--mut);margin-top:2px}
+.pill{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;border-radius:99px;padding:5px 10px;background:rgba(255,255,255,.05);white-space:nowrap}
+.pill i{width:6px;height:6px;border-radius:50%}
+.spark{display:flex;align-items:flex-end;gap:2px;height:34px;margin:14px 0 6px}
+.spark i{flex:1;border-radius:2px;background:rgba(255,255,255,.08);min-height:2px}
+.spark i.now{outline:1px solid rgba(255,255,255,.5);outline-offset:1px}
+.axe{display:flex;justify-content:space-between;font-size:10px;color:var(--dim)}
+.rows{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.rows div{background:rgba(0,0,0,.22);border-radius:12px;padding:9px 10px}
+.rows small{display:block;font-size:10.5px;color:var(--dim);margin-bottom:3px}
+.rows b{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.clair{font-size:13px;color:var(--mut);line-height:1.5;margin:12px 0 0;display:none}
+.acc.open .clair{display:block}
+.camps{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:26px}
+@media(min-width:720px){.camps{grid-template-columns:repeat(2,1fr)}}
+.camp{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:18px}
+.camp h3{margin:0 0 12px;font-size:14px;font-weight:600;color:var(--mut)}
+.place{display:flex;align-items:center;gap:16px}
+.place b{font-family:var(--display);font-weight:800;font-size:56px;line-height:.9;letter-spacing:-.04em}
+.place sup{font-size:20px}
+.ladder{flex:1;display:flex;gap:4px;align-items:flex-end;height:46px}
+.ladder i{flex:1;border-radius:4px;background:rgba(255,255,255,.07);position:relative}
+.ladder i.moi{background:var(--cy);box-shadow:0 0 14px rgba(37,244,238,.45)}
+.ladder i.cible{outline:1.5px dashed rgba(255,255,255,.55);outline-offset:1px}
+.camp .meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:12.5px;color:var(--mut)}
+.camp .meta b{color:var(--txt);font-weight:600}
+.tl{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:18px 16px 12px;margin-bottom:26px;overflow:hidden}
+.tlr{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center;margin-bottom:14px}
+.tln{font-size:12.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{position:relative;height:30px;border-radius:9px;background:rgba(255,255,255,.035)}
+.win{position:absolute;top:0;bottom:0;border-radius:8px}
+.cnt{position:absolute;bottom:3px;width:calc(100%/24 - 2px);margin-left:1px;border-radius:3px;background:#fff}
+.nowl{position:absolute;top:-6px;bottom:-6px;width:2px;background:#fff;border-radius:2px;box-shadow:0 0 10px #fff}
+.ticks{position:relative;height:16px;font-size:10.5px;color:var(--dim)}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+@media(max-width:520px){.tlr{grid-template-columns:82px 1fr}.tln{font-size:11.5px}}
+.leg{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:11.5px;color:var(--mut);margin-top:10px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.feed{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:6px 16px;margin-bottom:26px}
+.ev{display:grid;grid-template-columns:54px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:13.5px}
+.ev:last-child{border-bottom:0}
+.ev time{color:var(--dim);font-variant-numeric:tabular-nums;font-size:12.5px;padding-top:1px}
+.ev small{display:block;color:var(--mut);font-size:12px;margin-top:3px}
+.tag{display:inline-block;font-size:10.5px;font-weight:600;border-radius:6px;padding:2px 6px;margin-right:6px;vertical-align:1px;background:rgba(255,255,255,.07);color:var(--mut)}
+.tag.hit{background:rgba(255,181,71,.14);color:var(--hit)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px;scrollbar-width:none}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 13px;font-size:12.5px;white-space:nowrap;cursor:pointer;color:var(--mut)}
+.chip.on{background:var(--txt);color:#0a0a0c;border-color:var(--txt);font-weight:600}
+.hits{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:26px}
+@media(min-width:720px){.hits{grid-template-columns:repeat(2,1fr)}}
+.hc{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:13px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.hc .id{font-family:var(--display);font-weight:700;font-size:13px;background:rgba(255,255,255,.06);border-radius:10px;padding:8px 9px;min-width:48px;text-align:center}
+.hc .t{font-size:13.5px;line-height:1.35}
+.hc .t small{display:block;color:var(--dim);font-size:11.5px;margin-top:3px}
+.st{font-size:11px;font-weight:600;border-radius:99px;padding:4px 9px;white-space:nowrap}
+.st.att{background:rgba(255,181,71,.12);color:var(--hit)}.st.pub{background:rgba(61,220,151,.14);color:var(--ok)}
+.chart{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:18px 16px 14px;margin-bottom:12px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:170px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.bars i{width:100%;border-radius:8px;background:rgba(255,255,255,.12);min-height:3px;transition:height .8s var(--ease)}
+.bars i.max{background:linear-gradient(180deg,var(--cy),rgba(184,156,255,.8))}
+.bars b{font-size:13px;font-variant-numeric:tabular-nums}
+.bars small{font-size:11px;color:var(--mut)}
+.say{font-size:14.5px;line-height:1.6;color:var(--mut);margin:0 2px 26px}
+.say b{color:var(--txt)}
+.steps{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:26px}
+@media(min-width:720px){.steps{grid-template-columns:repeat(5,1fr)}}
+.step{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:15px}
+.step em{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--txt);color:#0a0a0c;font-size:12px;font-weight:700}
+.step b{display:block;margin:10px 0 4px;font-size:14.5px}
+.step span{font-size:12.5px;color:var(--mut);line-height:1.45}
+.pc{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:26px}
+@media(min-width:720px){.pc{grid-template-columns:repeat(3,1fr)}}
+.pc div{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:15px}
+.pc b{display:block;font-family:var(--display);font-size:26px;font-weight:700;margin:6px 0 4px}
+.pc span{font-size:12.5px;color:var(--mut);line-height:1.45}
+.est{display:inline-block;font-size:10px;font-weight:600;color:var(--hit);border:1px solid rgba(255,181,71,.35);border-radius:6px;padding:1px 5px;margin-left:6px;vertical-align:2px}
+dl.lex{display:grid;grid-template-columns:max-content 1fr;gap:10px 16px;margin:0 2px 26px;font-size:13.5px}
+dl.lex dt{font-weight:600}dl.lex dd{margin:0;color:var(--mut);line-height:1.45}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 12px);display:flex;gap:4px;padding:5px;border-radius:22px;background:rgba(18,19,24,.78);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.09);box-shadow:0 12px 40px rgba(0,0,0,.5);z-index:10}
+.nav button{border:0;background:none;padding:9px 14px;border-radius:17px;font-size:12.5px;font-weight:600;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;min-width:72px}
+.nav button svg{width:20px;height:20px}
+.nav button.on{background:rgba(255,255,255,.1);color:var(--txt)}
+.login{max-width:380px;margin:12vh auto 0;border:1px solid var(--line);background:var(--card);border-radius:24px;padding:24px}
+.login h2{font-family:var(--display);margin:0 0 8px;font-size:22px}
+.login p{color:var(--mut);font-size:13.5px;line-height:1.5;margin:0 0 16px}
+.login input{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--txt);font:inherit;margin-bottom:10px}
+.btn{width:100%;padding:13px;border-radius:14px;border:0;background:var(--txt);color:#0a0a0c;font-weight:700;cursor:pointer}
+.warn{border:1px solid rgba(255,181,71,.35);background:rgba(255,181,71,.08);color:#ffd9a0;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.45;margin-bottom:12px}
+.vide{color:var(--dim);font-size:13px;padding:14px 2px}
+</style></head><body>
+<div class="app" id="app">
+  <header class="top">
+    <svg class="logo" viewBox="0 0 42 42" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#25f4ee"/><stop offset="1" stop-color="#b89cff"/></linearGradient></defs><circle cx="21" cy="21" r="15" fill="none" stroke="url(#lg)" stroke-width="2.4"/><circle cx="21" cy="21" r="4.5" fill="#fff"/><circle cx="34" cy="11" r="3" fill="#25f4ee"/></svg>
+    <div class="brand">Robot Studio<small>tes 4 comptes TikTok, en clair</small></div>
+    <div class="fresh" id="fresh" hidden><span class="dot"></span><span id="freshTxt"></span></div>
+    <a class="lien" href="../cyclom-studio/" title="Ouvrir Cyclom Studio" aria-label="Ouvrir Cyclom Studio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></a>
+  </header>
+  <main id="main"></main>
+</div>
+<nav class="nav" id="nav" hidden>
+  <button data-v="maint" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Maintenant</button>
+  <button data-v="jour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18h16M4 12h10M4 6h16"/></svg>Journée</button>
+  <button data-v="clips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>Clips</button>
+  <button data-v="aide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></svg>Comprendre</button>
+</nav>
+<script>
+'use strict';
+const WEB_URL = 'https://raw.githubusercontent.com/Jawedcyclom/clipfrfilm-live/donnees/dash.bin';
+const WEB_SEL = new TextEncoder().encode('cyclom-stats-web-v1'), WEB_TOURS = 310000;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const nf = n => (n == null ? '—' : Number(n).toLocaleString('fr-FR'));
+const COUL = { '@clipfrfilm': '#25f4ee', '@actuclip.film': '#8a8f98', '@clip2dz': '#b89cff', '@clipactufrdrole': '#e4b8ff' };
+const ETAT = { actif: ['#3ddc97', 'poste'], attend: ['#ffb547', 'attend son heure'], repos: ['#8a8f98', 'au repos'], pas_connecte: ['#ff5d6c', 'déconnecté'] };
+let R = null, VIEW = 'maint', FILTRE = 'tous', OUVERT = new Set();
+try { const u = JSON.parse(localStorage.getItem('rs_ui') || '{}'); VIEW = u.v || VIEW; } catch (e) {}
+
+const hm = t => { const d = new Date(t); return d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); };
+const jour = t => { const d = new Date(t), a = new Date(); const j = Math.round((new Date(d.toDateString()) - new Date(a.toDateString())) / 864e5);
+  return j === 0 ? "aujourd'hui" : j === 1 ? 'demain' : j === -1 ? 'hier' : d.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' }); };
+const quand = t => (t ? (jour(t) === "aujourd'hui" ? '' : jour(t) + ' ') + hm(t) : '—');
+const depuis = t => { const m = Math.round((Date.now() - t) / 6e4); return m < 1 ? "à l'instant" : m < 60 ? `il y a ${m} min` : m < 1440 ? `il y a ${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}` : `le ${jour(t)} à ${hm(t)}`; };
+const dans = t => { const m = Math.max(0, Math.round((t - Date.now()) / 6e4)); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`; };
+
+// ---------- données chiffrées (même mot de passe et même clé que Cyclom Studio, gardée sur cet appareil) ----------
+async function cleDepuisMdp(mdp) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(mdp), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: WEB_SEL, iterations: WEB_TOURS, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
+}
+async function lire(cle) {
+  const ac = new AbortController(), to = setTimeout(() => ac.abort(), 20000);
+  let r; try { r = await fetch(WEB_URL + '?t=' + Date.now(), { cache: 'no-store', signal: ac.signal }); } catch (e) { throw { code: 'reseau' }; } finally { clearTimeout(to); }
+  if (!r.ok) throw { code: 'reseau' };
+  const bin = Uint8Array.from(atob((await r.text()).trim()), c => c.charCodeAt(0));
+  let gz; try { gz = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bin.slice(0, 12) }, cle, bin.slice(12)); } catch (e) { throw { code: 'mdp' }; }
+  const P = JSON.parse(await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+  if (!P.robot || !P.robot.comptes) throw { code: 'pas_robot' };
+  if (R && P.robot.maj < R.maj) return;
+  const premier = !R; R = P.robot; rendre(premier);
+}
+function ecranMdp(msg) {
+  $('#nav').hidden = true; $('#fresh').hidden = true;
+  $('#main').innerHTML = `<form class="login" id="loginf"><h2>Robot Studio</h2>
+    <p>Même mot de passe que Cyclom Studio. Tape-le une fois : cet appareil s'en souviendra. Sans lui, les données restent chiffrées.</p>
+    ${msg ? `<div class="warn">${esc(msg)}</div>` : ''}
+    <input id="mdp" type="password" autocomplete="current-password" placeholder="Mot de passe" aria-label="Mot de passe">
+    <button class="btn" type="submit">Ouvrir</button></form>`;
+  setTimeout(() => $('#mdp')?.focus(), 50);
+}
+function erreur(e) {
+  if (e?.code === 'pas_robot') $('#main').innerHTML = `<div class="warn">Le robot n'a pas encore envoyé son état. Le PC l'envoie toutes les 15 min quand il est allumé ; le site le reçoit 5 min plus tard. Nouvel essai tout seul.</div>`;
+  else if (!R) $('#main').innerHTML = `<div class="warn">Les données ne répondent pas pour l'instant. Nouvel essai tout seul dans 2 minutes.</div>`;
+}
+async function demarrer() {
+  let cle = null;
+  try { const b = localStorage.getItem('cs_cle'); if (b) cle = await crypto.subtle.importKey('raw', Uint8Array.from(atob(b), c => c.charCodeAt(0)), 'AES-GCM', true, ['decrypt']); } catch (e) {}
+  if (!cle) return ecranMdp();
+  try { await lire(cle); } catch (e) {
+    if (e?.code === 'mdp') { try { localStorage.removeItem('cs_cle'); } catch (x) {} return ecranMdp('Le mot de passe a changé : tape le nouveau.'); }
+    erreur(e);
+  }
+  clearInterval(demarrer.t); demarrer.t = setInterval(() => lire(cle).catch(erreur), 120000);
+}
+document.addEventListener('submit', async e => {
+  if (e.target.id !== 'loginf') return; e.preventDefault();
+  const b = e.target.querySelector('button'); b.disabled = true; b.textContent = 'Ouverture…';
+  try {
+    const cle = await cleDepuisMdp($('#mdp').value.trim());
+    try { await lire(cle); } catch (x) { if (x?.code !== 'pas_robot') throw x; erreur(x); }
+    try { localStorage.setItem('cs_cle', btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey('raw', cle))))); } catch (x) {}
+    clearInterval(demarrer.t); demarrer.t = setInterval(() => lire(cle).catch(erreur), 120000);
+  } catch (x) { ecranMdp(x?.code === 'mdp' ? 'Mot de passe incorrect.' : 'Impossible de charger les données, vérifie ta connexion.'); }
+});
+
+// ---------- rendu ----------
+const sec = (titre, aside, corps) => `<div class="h2"><h2>${titre}</h2>${aside ? `<span>${aside}</span>` : ''}</div>${corps}`;
+function camp(nom) { return (R.campagnes || []).find(c => c.campagne.toLowerCase().startsWith(nom)); }
+function fraicheur() {
+  if (!R) return;
+  const vieux = Date.now() - R.maj > 35 * 6e4;
+  $('#fresh').hidden = false; $('#fresh').classList.toggle('old', vieux);
+  $('#freshTxt').textContent = vieux ? `PC en veille ou éteint · infos de ${hm(R.maj)}` : `à jour ${depuis(R.maj)}`;
+}
+function prochainMoment() {
+  const att = R.comptes.filter(c => c.etat === 'attend' && c.prochain_post).sort((a, b) => a.prochain_post - b.prochain_post);
+  if (!att.length) return null;
+  const t = att[0].prochain_post, qui = att.filter(c => Math.abs(c.prochain_post - t) < 5 * 6e4).map(c => c.compte);
+  return { t, qui };
+}
+function vueMaint() {
+  const posts24 = R.comptes.reduce((s, c) => s + (c.posts_24h || 0), 0);
+  const actifs = R.comptes.filter(c => c.etat === 'actif').length;
+  const vieux = Date.now() - R.maj > 35 * 6e4;
+  const [cls, lab] = R.stop ? ['stop', 'Robots arrêtés (fichier STOP)'] : vieux ? ['pause', 'PC en veille ou éteint'] : actifs ? ['', 'Le robot tourne'] : ['pause', 'Les robots attendent leur heure'];
+  const nx = prochainMoment();
+  const mo = camp('momo'), il = camp('ilyes');
+  const hp = R.hits.filter(h => h.statut === 'publié').length, ha = R.hits.filter(h => h.statut === 'en attente').length;
+  let h = `<section class="hero"><div class="etat ${cls}"><span class="dot"></span>${esc(lab)}</div>
+    <h1>${nf(posts24)} vidéos postées en 24 h</h1>
+    <p>${mo ? `Momo : <b style="color:var(--txt)">${mo.rang === 1 ? '1er' : mo.rang + 'e'}</b>${mo.rang === 1 ? ', on défend la place' : ''}. ` : ''}${il ? `Ilyes : <b style="color:var(--txt)">${il.rang}e</b>, on vise la ${il.vise}e place. ` : ''}${R.palier.hits_10k ? '' : "Aucune vidéo n'a encore passé 10 000 vues : c'est le prochain cap."}</p>
+    ${vieux ? `<div class="next"><span>Le PC dort entre 2 h et 9 h si personne ne l'utilise. Il se réveille seul à 8 h 55 et les robots repartent.</span></div>`
+      : nx ? `<div class="next"><b>${hm(nx.t)}</b><span>Dans ${dans(nx.t)} : ${esc(nx.qui.join(' et '))} ${nx.qui.length > 1 ? 'postent leur' : 'poste son'} prochain hit.</span></div>` : ''}
+  </section>
+  <div class="kpis">
+    <div class="k"><div class="l">Posts aujourd'hui</div><div class="v">${nf(R.comptes.reduce((s, c) => s + (c.posts_auj || 0), 0))}</div><div class="s">depuis minuit</div></div>
+    <div class="k"><div class="l">Momo · place</div><div class="v">${mo ? mo.rang + (mo.rang === 1 ? 'er' : 'e') : '—'}</div><div class="s">${mo ? nf(mo.vues) + ' vues' : ''}</div></div>
+    <div class="k"><div class="l">Ilyes · place</div><div class="v">${il ? il.rang + 'e' : '—'}</div><div class="s">${il ? 'visé : ' + il.vise + 'e' : ''}</div></div>
+    <div class="k"><div class="l">Clips « hit »</div><div class="v">${ha}</div><div class="s">prêts · ${hp} publiés</div></div>
+    <div class="k"><div class="l">Vues · médiane</div><div class="v">${nf(R.palier.mediane)}</div><div class="s">par post (mesuré)</div></div>
+  </div>`;
+  h += sec('Tes 4 comptes', 'touche une carte pour l’explication', `<div class="grid">${R.comptes.map(carteCompte).join('')}</div>`);
+  h += sec('Les concours', 'classement Cyclom', `<div class="camps">${(R.campagnes || []).map(carteCamp).join('') || '<div class="vide">Pas de concours actif.</div>'}</div>`);
+  return h;
+}
+function carteCompte(c) {
+  const [col, lab] = ETAT[c.etat] || ETAT.repos, hr = (R.par_heure || {})[c.compte] || [], mx = Math.max(1, ...hr), now = new Date().getHours();
+  const prochain = c.etat === 'repos' ? quand(c.prochain_post) : c.etat === 'actif' ? 'en continu' : c.prochain_post ? quand(c.prochain_post) : '—';
+  return `<article class="acc${OUVERT.has(c.compte) ? ' open' : ''}" data-acc="${esc(c.compte)}">
+    <div class="hd"><div class="av" style="background:${COUL[c.compte] || '#ccc'}">${esc(c.compte.slice(1, 2).toUpperCase())}</div>
+      <div><h3>${esc(c.compte)}</h3><div class="role">${esc(c.role)}</div></div>
+      <span class="pill" style="color:${col}"><i style="background:${col}"></i>${lab}</span></div>
+    <div class="spark" aria-label="posts par heure aujourd'hui">${hr.map((n, i) => `<i class="${i === now ? 'now' : ''}" style="height:${n ? 8 + 92 * n / mx : 4}%;${n ? 'background:' + (COUL[c.compte] || '#ccc') : ''}" title="${i} h : ${n} post${n > 1 ? 's' : ''}"></i>`).join('')}</div>
+    <div class="axe"><span>0 h</span><span>posts par heure aujourd'hui</span><span>24 h</span></div>
+    <div class="rows"><div><small>24 h</small><b>${nf(c.posts_24h)}</b></div><div><small>Clips prêts</small><b>${nf(c.clips_prets)}</b></div><div><small>${c.etat === 'repos' ? 'Reprise' : 'Prochain'}</small><b>${esc(prochain)}</b></div></div>
+    <p class="clair">${esc(c.en_clair)} Dernier post : ${c.dernier_post ? esc(depuis(c.dernier_post)) : 'jamais'}. ${nf(c.posts_total)} posts en tout.</p>
+  </article>`;
+}
+function carteCamp(c) {
+  const n = Math.max(8, c.rang + 1);
+  return `<article class="camp"><h3>${esc(c.campagne)}</h3>
+    <div class="place"><b>${c.rang}<sup>${c.rang === 1 ? 'er' : 'e'}</sup></b>
+      <div class="ladder" aria-label="place ${c.rang} sur le classement">${Array.from({ length: n }, (_, i) => `<i class="${i + 1 === c.rang ? 'moi' : ''}${i + 1 === c.vise && c.vise !== c.rang ? ' cible' : ''}" style="height:${100 - i * (70 / n)}%"></i>`).join('')}</div></div>
+    <div class="meta"><span><b>${nf(c.vues)}</b> vues comptées</span><span>${c.rang === 1 ? 'On <b>défend</b> la 1re place' : `Visé : <b>${c.vise}e</b> (pointillés)`}</span><span>Fin : <b>${c.fin ? quand(c.fin) : '—'}</b> · ${c.heures_restantes} h</span></div>
+  </article>`;
+}
+function vueJour() {
+  const P = (a, b) => `left:${a / 24 * 100}%;width:${(b - a) / 24 * 100}%`;
+  const fen = { volume: [[0, 2, 'rgba(37,244,238,.10)'], [9, 24, 'rgba(37,244,238,.10)'], [12, 14, 'rgba(255,181,71,.22)'], [17, 22, 'rgba(255,181,71,.22)']],
+    hit: [[12, 14, 'rgba(184,156,255,.22)'], [17, 22, 'rgba(184,156,255,.22)']] };
+  const now = new Date(), pos = (now.getHours() + now.getMinutes() / 60) / 24 * 100;
+  const ligne = c => {
+    const hr = (R.par_heure || {})[c.compte] || [], mx = Math.max(1, ...hr);
+    const w = c.etat === 'repos' ? [[0, 24, 'rgba(255,255,255,.05)']] : fen[c.mode] || [];
+    return `<div class="tlr"><div class="tln">${esc(c.compte)}</div><div class="bar">${w.map(([a, b, col]) => `<div class="win" style="${P(a, b)};background:${col}"></div>`).join('')}
+      ${hr.map((n, i) => n ? `<div class="cnt" style="left:${i / 24 * 100}%;height:${4 + 20 * n / mx}px;background:${COUL[c.compte]}" title="${i} h : ${n} post(s)"></div>` : '').join('')}
+      <div class="nowl" style="left:${pos}%"></div></div></div>`;
+  };
+  let h = sec('Quand chaque compte poste', 'aujourd’hui · le trait blanc = maintenant', `<div class="tl">${R.comptes.map(ligne).join('')}
+    <div class="tlr"><div class="tln">Ton PC</div><div class="bar"><div class="win" style="${P(2, 8.92)};background:rgba(61,220,151,.16)"></div><div class="nowl" style="left:${pos}%"></div></div></div>
+    <div class="tlr" style="margin:0"><div></div><div class="ticks">${[0, 6, 12, 18, 24].map(t => `<span style="left:${t / 24 * 100}%">${t} h</span>`).join('')}</div></div>
+    <div class="leg"><span><i style="background:rgba(37,244,238,.25)"></i>heures de volume</span><span><i style="background:rgba(255,181,71,.4)"></i>heures de pointe (hits)</span><span><i style="background:rgba(184,156,255,.4)"></i>créneaux des comptes neufs</span><span><i style="background:rgba(61,220,151,.3)"></i>veille possible du PC</span><span><i style="background:#fff"></i>barre = posts faits</span></div></div>`);
+  const ev = [...R.posts.slice(0, 25).map(p => ({ t: p.t, html: `<span class="tag${p.hit ? ' hit' : ''}">${p.hit ? 'HIT' : esc(p.campagne)}</span>${esc(p.clip)}<small>${esc(p.compte)}${p.pourquoi ? ' · ' + esc(clair(p.pourquoi)) : ''}</small>` })),
+    ...(R.evenements || []).map(e => ({ t: e.t, html: `<span class="tag">ROBOT</span>${esc(e.texte)}` }))].sort((a, b) => b.t - a.t).slice(0, 30);
+  h += sec('Ce qui s’est passé', 'posts et événements, le plus récent en haut', `<div class="feed">${ev.map(e => `<div class="ev"><time>${jour(e.t) === "aujourd'hui" ? hm(e.t) : esc(jour(e.t))}</time><div>${e.html}</div></div>`).join('') || '<div class="vide">Rien pour l’instant.</div>'}</div>`);
+  return h;
+}
+function vueClips() {
+  const cpts = ['tous', ...new Set(R.hits.map(h => h.compte))];
+  const L = R.hits.filter(h => FILTRE === 'tous' || h.compte === FILTRE).sort((a, b) => (a.statut === b.statut ? b.priorite - a.priorite : a.statut === 'publié' ? -1 : 1));
+  return sec('Nos clips « hit »', `${R.hits.filter(h => h.statut === 'publié').length} publiés sur ${R.hits.length}`, `
+    <p class="say" style="margin-bottom:14px">Montés pour copier la recette des gros hits du concours : un sujet fort (Mbappé, argent, film, religion), image brute, un titre qui pose la question sans donner la réponse. Ils partent aux heures où les gens regardent.</p>
+    <div class="chips">${cpts.map(c => `<button class="chip${c === FILTRE ? ' on' : ''}" data-f="${esc(c)}">${c === 'tous' ? 'Tous' : esc(c)}</button>`).join('')}</div>
+    <div class="hits">${L.map(h => `<div class="hc"><div class="id">${esc(h.clip.startsWith('Momo') ? 'M' : h.clip)}</div>
+      <div class="t">${esc(h.titre || h.clip)}<small>${esc(h.compte)} · ${esc(h.campagne)}${h.clip.startsWith('Momo') ? ' · ' + esc(h.clip) : ''}</small></div>
+      <span class="st ${h.statut === 'publié' ? 'pub' : 'att'}">${h.statut === 'publié' ? 'publié' + (h.publie_le ? ' ' + esc(h.publie_le.slice(6)) : '') : 'en attente'}</span></div>`).join('')}</div>`);
+}
+function vueAide() {
+  const v = R.vues || [], mx = Math.max(1, ...v.map(x => x.posts));
+  return sec('Comment ça marche', '', `<div class="steps">
+      <div class="step"><em>1</em><b>On monte les clips</b><span>Interviews d'Ilyes, stories Snap de Momo. Chaque clip est contrôlé (image, son, titre).</span></div>
+      <div class="step"><em>2</em><b>File d'attente</b><span>Les clips prêts attendent leur tour, rangés par compte.</span></div>
+      <div class="step"><em>3</em><b>Le cerveau choisit</b><span>Quelle campagne, quel clip, quelle heure. Jamais deux fois la même vidéo ni deux légendes presque pareilles.</span></div>
+      <div class="step"><em>4</em><b>Les robots postent</b><span>Un Chrome caché par compte publie sur TikTok Studio. Si TikTok freine, il attend puis repart.</span></div>
+      <div class="step"><em>5</em><b>On mesure, on refait</b><span>Vues et % regardé. Ce qui marche est refait, ce qui flop est écarté.</span></div></div>`)
+  + sec('Le problème à régler', `${nf(R.palier.posts_mesures)} posts mesurés · @clipfrfilm`, `<div class="chart"><div class="bars">${v.map(x => `<div><b>${x.posts}</b><i class="${x.posts === mx ? 'max' : ''}" style="height:${x.posts / mx * 100}%"></i><small>${esc(x.tranche)}</small></div>`).join('')}</div></div>
+    <p class="say">La moitié de nos posts fait moins de <b>${nf(R.palier.mediane)}</b> vues, le meilleur <b>${nf(R.palier.meilleur)}</b>, et <b>${R.palier.hits_10k}</b> à 10 000 ou plus. Les gagnants du concours ont le même plancher, mais 1 ou 2 hits à 100 000+. D'où le test : nos meilleurs clips sur 2 comptes neufs, pour voir si c'est le compte qui bloque.</p>`)
+  + sec('Ton PC et l’électricité', '', `<div class="pc">
+      <div><span>Allumé, il consomme environ</span><b>160 W<span class="est">estimé</span></b><span>44 W mesurés sur la carte graphique, le reste estimé.</span></div>
+      <div><span>La nuit (2 h → 8 h 55)</span><b>veille</b><span>Seulement si personne n'est sur le PC depuis 20 min et qu'aucun montage ni envoi ne tourne. ${R.pas_dodo ? '<b style="display:inline;font:inherit;color:var(--hit)">Bloquée pour l’instant (tu travailles).</b>' : 'Active.'}</span></div>
+      <div><span>Économie</span><b>≈ 10 €/mois<span class="est">estimé</span></b><span>Veille de nuit + écran éteint après 5 min, à 0,25 € le kWh.</span></div></div>`)
+  + sec('Les mots qu’on utilise', '', `<dl class="lex">
+      <dt>Volume</dt><dd>Poster beaucoup : chaque post rapporte environ ${nf(R.palier.mediane)} vues au classement.</dd>
+      <dt>Hit</dt><dd>Un clip monté pour exploser (10 000 vues et plus), gardé pour les heures où les gens regardent.</dd>
+      <dt>Palier</dt><dd>Le plafond où restent presque tous nos posts depuis le 2 décembre.</dd>
+      <dt>Variante</dt><dd>Même moment, autre fichier, autre légende : pour poster un bon moment sur un 2e compte sans doublon.</dd>
+      <dt>Repos</dt><dd>Un compte qui ne poste plus pendant un moment, pour que TikTok le diffuse à nouveau.</dd>
+      <dt>Veille</dt><dd>Le PC dort mais garde tout ouvert, puis se rallume seul le matin.</dd></dl>`);
+}
+const CLAIR = [[/hits gardés pour la pointe/, 'les hits sont gardés pour 12 h et 17 h'], [/ordre de la file/, 'suivant dans la file'], [/v9 brut \(recette des hits\)/, 'format « brut » des hits'],
+  [/moment qui marche \((\d+) vues\)/, 'ce moment a déjà fait $1 vues'], [/moment neuf/, 'moment jamais posté'], [/moment qui retient/, 'moment regardé jusqu’au bout'], [/v8 curiosité/, 'titre qui donne envie'], [/célébrité/, 'une star dedans']];
+const clair = t => CLAIR.reduce((s, [a, b]) => s.replace(a, b), t);
+const VUES = { maint: vueMaint, jour: vueJour, clips: vueClips, aide: vueAide };
+function rendre(anim) {
+  if (!R) return;
+  $('#nav').hidden = false; fraicheur();
+  document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('on', b.dataset.v === VIEW));
+  $('#main').innerHTML = `<div class="view on${anim ? ' anim' : ''}">${(VUES[VIEW] || vueMaint)()}</div>`;
+}
+document.addEventListener('click', e => {
+  const n = e.target.closest('.nav button');
+  if (n) { VIEW = n.dataset.v; try { localStorage.setItem('rs_ui', JSON.stringify({ v: VIEW })); } catch (x) {} rendre(true); scrollTo({ top: 0 }); return; }
+  const f = e.target.closest('.chip'); if (f) { FILTRE = f.dataset.f; rendre(); return; }
+  const a = e.target.closest('.acc'); if (a) { const id = a.dataset.acc; OUVERT.has(id) ? OUVERT.delete(id) : OUVERT.add(id); a.classList.toggle('open'); }
+});
+setInterval(() => { if (R && VIEW !== 'clips') { const y = scrollY; rendre(); scrollTo({ top: y }); } }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) demarrer(); });
+demarrer();
+</script></body></html>
