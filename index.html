@@ -452,9 +452,13 @@ function classement() {
     const m = placeDe(c), d = devantDe(c), mx = Math.max(1, ...c.places.map(p => p.vues));
     return `<div class="g"><section class="c glow"><div class="hd"><div><div class="lab">Classement Cyclom</div><h2>${esc(c.nom)}</h2></div><div class="note">fin ${esc(c.fin.split('-').reverse().slice(0, 2).join('/'))}<br>relevé ${esc(depuis(new Date(c.maj).getTime()))}</div></div>
       <p><b class="num" style="font-size:28px">${m.rang}${ord(m.rang)}</b> avec <b>${nf(m.vues)}</b> vues. ${m.rang === 1 ? 'En tête.' : d ? `Il manque <b>${nf(d.vues - m.vues + 1)}</b> vues pour passer ${d.rang}${ord(d.rang)}.` : ''}</p>
-      <div>${c.places.map(p => `<div style="display:grid;grid-template-columns:26px 62px 1fr 64px;gap:10px;align-items:center;padding:6px 0;${p.moi ? 'font-weight:700' : 'color:var(--mut)'}"><span class="num">${p.rang}</span><span>${p.moi ? 'Toi' : 'Autre'}</span><span style="height:6px;border-radius:3px;background:var(--line)"><i style="display:block;height:100%;border-radius:3px;width:${(p.vues / mx * 100).toFixed(1)}%;background:${p.moi ? 'var(--cy)' : 'var(--mut)'}"></i></span><span class="num" style="text-align:right">${court(p.vues)}</span></div>`).join('')}</div>
+      <div>${plier(c.places, c.places.map(p => `<div style="display:grid;grid-template-columns:26px 62px 1fr 64px;gap:10px;align-items:center;padding:6px 0;${p.moi ? 'font-weight:700' : 'color:var(--mut)'}"><span class="num">${p.rang}</span><span>${p.moi ? 'Toi' : 'Autre'}</span><span style="height:6px;border-radius:3px;background:var(--line)"><i style="display:block;height:100%;border-radius:3px;width:${(p.vues / mx * 100).toFixed(1)}%;background:${p.moi ? 'var(--cy)' : 'var(--mut)'}"></i></span><span class="num" style="text-align:right">${court(p.vues)}</span></div>`))}</div>
       <p class="note">Les places absentes ne sont pas communiquées par cyclom.fr.</p></section></div>`;
   }).join('');
+}
+function plier(P, L) {
+  const h = [], b = []; L.forEach((x, i) => (P[i].rang <= 5 || P[i].moi ? h : b).push(x));
+  return h.join('') + (b.length ? `<details><summary style="padding:12px 0;text-align:center;font-weight:700;cursor:pointer;list-style:none">Voir plus ↓</summary>${b.join('')}</details>` : '');
 }
 function pConcours() {
   return classement() + (R.campagnes || []).filter(c => !c.fin || c.fin > Date.now()).map(c => {
