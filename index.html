@@ -401,7 +401,7 @@ function cadran() {
 function pCentre() {
   const [cls, titre, expl] = etatGlobal(), nx = prochain(), mo = camp('momo'), il = camp('ilyes'), P = pal();
   const hp = R.hits.filter(h => h.statut === 'publié').length, ha = R.hits.filter(h => h.statut === 'en attente').length;
-  const phrase = expl || `${mo ? `Momo : <b>${mo.rang}${ord(mo.rang)}</b>${mo.rang === 1 ? ', on défend la place' : ''}. ` : ''}${il ? `Ilyes : <b>${il.rang}e</b>, on vise la <b>${il.vise}e</b>. ` : ''}${P.hits_10k ? '' : 'Aucune vidéo n’a encore passé 10 000 vues : c’est le prochain cap.'}`;
+  const cl0 = R.classement?.[0]; const phrase = expl || `${cl0 ? `Clarisse : <b>${placeDe(cl0).rang}${ord(placeDe(cl0).rang)}</b>${placeDe(cl0).rang === 1 ? ', on défend la place' : ', on vise plus haut'}. ` : ''}${P.hits_10k ? '' : 'Aucune vidéo n’a encore passé 10 000 vues : c’est le prochain cap.'}`;
   const cd = !vieux() && nx ? `<div class="cd"><div class="t" data-cd="${nx.t}">${reste(nx.t)}</div><div class="w">avant <b>${hm(nx.t)}</b> : ${esc(nx.qui.join(' et '))} ${nx.qui.length > 1 ? 'postent leur' : 'poste son'} prochain hit</div></div>` : '';
   const dern = Math.max(0, ...R.comptes.map(c => c.dernier_post || 0)), emo = mo && ecart(mo), eil = il && ecart(il);
   return `<div class="g"><section class="c glow s8" id="cadran"><div class="hd"><div><div class="lab">Les dernières 24 heures</div><h2>Chaque trait est une vidéo postée, à son heure</h2></div><div class="note">plus le trait est vif,<br>plus il est récent</div></div>
@@ -412,8 +412,8 @@ function pCentre() {
       <div class="kv"><div>Dernier post</div><div>${dern ? esc(depuis(dern)) : '—'}</div><div>Comptes qui postent</div><div>${R.comptes.filter(c => c.etat === 'actif').length} sur ${R.comptes.length}</div><div>Clips en file</div><div>${nf(total('clips_prets'))}</div></div></section></div>
   <div class="kps five" style="margin-bottom:14px">
     <div class="c kp"><div class="lab">Posts · 24 h</div><div class="v num" data-n="${total('posts_24h')}">${nf(total('posts_24h'))}</div>${spark(parHeure(), 'var(--cy)')}<div class="sub">par heure, depuis minuit</div></div>
-    <div class="c kp"><div class="lab">Momo · place</div><div class="v num gradtxt">${mo ? mo.rang + ord(mo.rang) : '—'}</div><div class="s">${mo ? court(mo.vues) + ' vues' : ''}</div><div class="sub">${emo ? esc(emo.court) : ''}</div></div>
-    <div class="c kp"><div class="lab">Ilyes · place</div><div class="v num">${il ? il.rang + 'e' : '—'}</div><div class="s">${il ? 'visé : ' + il.vise + 'e' : ''}</div><div class="sub">${eil ? esc(eil.court) : ''}</div></div>
+    ${(() => { const c = R.classement?.[0]; if (!c) return ""; const m = placeDe(c), d = devantDe(c); return `<div class="c kp"><div class="lab">Clarisse · place</div><div class="v num gradtxt">${m.rang}${ord(m.rang)}</div><div class="s">${court(m.vues)} vues</div><div class="sub">${m.clips} clips comptés</div></div><div class="c kp"><div class="lab">Pour passer ${d ? d.rang + ord(d.rang) : "devant"}</div><div class="v num">${d ? court(d.vues - m.vues + 1) : "—"}</div><div class="s">vues qui manquent</div><div class="sub">toi +${nf(m.vh || 0)}/h${d ? ", lui +" + nf(d.vh || 0) + "/h" : ""}</div></div>`; })()}
+
     <div class="c kp"><div class="lab">Clips « hit »</div><div class="v num" data-n="${ha}">${ha}</div><div class="s">prêts à partir</div><div class="sub">${hp} publiés sur ${R.hits.length}</div></div>
     <div class="c kp"><div class="lab">Vues par post</div><div class="v num" data-n="${P.mediane || 0}">${nf(P.mediane)}</div><div class="s">médiane <span class="mes">MESURÉ</span></div><div class="sub">meilleur : ${nf(P.meilleur)}</div></div></div>
   <div class="g"><section class="c s7" id="fil"><div class="hd"><div><div class="lab">En direct</div><h2>Ce qui vient de se passer</h2></div><div class="note">posts et robot</div></div><div class="feed">${fil(8)}</div></section>
@@ -445,15 +445,26 @@ function pComptes() {
   for (let i = 0; i < R.comptes.length; i += 2) h += `<div class="g">${R.comptes.slice(i, i + 2).map(carte).join('')}</div>`;
   return h;
 }
+const placeDe = c => c.places.find(p => p.moi);
+const devantDe = c => [...c.places].reverse().find(p => p.rang < placeDe(c).rang);
+function classement() {
+  return (R.classement || []).map(c => {
+    const m = placeDe(c), d = devantDe(c), mx = Math.max(1, ...c.places.map(p => p.vues));
+    return `<div class="g"><section class="c glow"><div class="hd"><div><div class="lab">Classement Cyclom</div><h2>${esc(c.nom)}</h2></div><div class="note">fin ${esc(c.fin.split('-').reverse().slice(0, 2).join('/'))}<br>relevé ${esc(depuis(new Date(c.maj).getTime()))}</div></div>
+      <p><b class="num" style="font-size:28px">${m.rang}${ord(m.rang)}</b> avec <b>${nf(m.vues)}</b> vues. ${m.rang === 1 ? 'En tête.' : d ? `Il manque <b>${nf(d.vues - m.vues + 1)}</b> vues pour passer ${d.rang}${ord(d.rang)}.` : ''}</p>
+      <div>${c.places.map(p => `<div style="display:grid;grid-template-columns:26px 62px 1fr 64px;gap:10px;align-items:center;padding:6px 0;${p.moi ? 'font-weight:700' : 'color:var(--mut)'}"><span class="num">${p.rang}</span><span>${p.moi ? 'Toi' : 'Autre'}</span><span style="height:6px;border-radius:3px;background:var(--line)"><i style="display:block;height:100%;border-radius:3px;width:${(p.vues / mx * 100).toFixed(1)}%;background:${p.moi ? 'var(--cy)' : 'var(--mut)'}"></i></span><span class="num" style="text-align:right">${court(p.vues)}</span></div>`).join('')}</div>
+      <p class="note">Les places absentes ne sont pas communiquées par cyclom.fr.</p></section></div>`;
+  }).join('');
+}
 function pConcours() {
-  return (R.campagnes || []).map(c => {
+  return classement() + (R.campagnes || []).filter(c => !c.fin || c.fin > Date.now()).map(c => {
     const L = c.classement || [], mx = Math.max(1, ...L.map(l => l.vues)), e = ecart(c);
     return `<div class="g"><section class="c glow" id="cp-${esc((c.campagne || '').slice(0, 4).toLowerCase())}"><div class="hd"><div><div class="lab">Concours Cyclom</div><h2>${esc(c.campagne)}</h2></div><div class="note">fin ${esc(quand(c.fin))}<br><b style="color:var(--ink)" data-rl="${c.fin || ''}">${c.fin ? 'dans ' + resteLong(c.fin) : ''}</b></div></div>
       <div class="cp"><div class="rk"><div class="lab">Notre place</div><div class="n num ${c.rang <= 3 ? 'gradtxt' : ''}">${c.rang}<sup>${ord(c.rang)}</sup></div>
         <p><b>${nf(c.vues)}</b> vues comptées. ${c.rang === 1 ? 'On est devant tout le monde.' : `Objectif réaliste : <b>${c.vise}e</b> (en pointillés).`}</p></div>
         <div><div class="lb">${L.map(l => `<div class="lbr${l.moi ? ' moi' : ''}${l.rang === c.vise && !l.moi ? ' cible' : ''}"><span class="r">${l.rang}</span><div class="bb"><i style="transform:scaleX(${(l.vues / mx).toFixed(4)})"></i>${l.moi ? `<em style="${l.vues / mx < .22 ? `left:calc(${(l.vues / mx * 100).toFixed(1)}% + 8px);color:var(--ink)` : ''}">NOUS</em>` : ''}</div><span class="v">${court(l.vues)}</span></div>`).join('') || '<div class="vide">Classement pas encore relevé.</div>'}</div>
         ${e ? `<div class="gap">${e.long}</div>` : ''}</div></div></section></div>`;
-  }).join('') || '<div class="c">Pas de concours actif.</div>';
+  }).join('') || (R.classement?.length ? '' : '<div class="c">Pas de concours actif.</div>');
 }
 function pClips() {
   const cpts = ['tous', ...new Set(R.hits.map(h => h.compte))], P = pal();
